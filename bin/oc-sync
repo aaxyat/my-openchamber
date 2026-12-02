@@ -120,6 +120,10 @@ REQUIRED_LOCAL_FILES = [
         OPENCODE_DIR / "9router-api-key",
         "9router provider: every model call fails — copy the key from the 9router dashboard",
     ),
+    (
+        OPENCODE_DIR / "mistral-api-key",
+        "vibe provider: every model call fails — copy the Mistral key from adguard ~/.config/vibe-proxy/key",
+    ),
 ]
 
 # --- helpers ---------------------------------------------------------------

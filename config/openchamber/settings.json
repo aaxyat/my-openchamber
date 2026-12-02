@@ -53,6 +53,10 @@
   "favoriteModels": [],
   "recentModels": [
     {
+      "providerID": "vibe",
+      "modelID": "deepseek-v4-1-flash-1017"
+    },
+    {
       "providerID": "mistral",
       "modelID": "deepseek-v4-1-flash-1017"
     },
@@ -83,12 +87,13 @@
   },
   "lastUsedEfforts": {
     "mistral/deepseek-v4-1-flash-1017": "max",
-    "9router/ag/gemini-3.8-flash": "high"
+    "9router/ag/gemini-3.8-flash": "high",
+    "vibe/deepseek-v4-1-flash-1017": "max"
   },
   "sttCorrectTranscript": true,
   "walkthroughModelOverride": "9router/ag/gemini-3.8-flash",
   "nativeNotificationsEnabled": true,
-  "defaultModel": "mistral/deepseek-v4-1-flash-1017",
+  "defaultModel": "vibe/deepseek-v4-1-flash-1017",
   "defaultVariant": "max",
   "defaultAgent": "build",
   "sessionTabsEnabled": true,

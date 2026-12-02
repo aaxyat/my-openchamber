@@ -9,7 +9,7 @@ Portable copy of my OpenChamber + OpenCode setup — UI settings, MCP servers, s
 | `config/openchamber/settings.json` | `~/.config/openchamber/settings.json` | machine-local keys stripped (see below) |
 | `config/openchamber/preferences.json` | `~/.config/openchamber/preferences.json` | UI preferences |
 | `config/openchamber/plugin-switches.json` | `~/.config/openchamber/plugin-switches.json` | enabled/disabled plugins |
-| `config/opencode/opencode.json` | `~/.config/opencode/opencode.json` | MCP servers, plugins, compaction, websearch |
+| `config/opencode/opencode.json` | `~/.config/opencode/opencode.json` | MCP servers, plugins, compaction, websearch, providers (9router + direct Vibe proxy) |
 | `config/cortexkit/magic-context.jsonc` | `~/.config/cortexkit/magic-context.jsonc` | Magic Context historian/dreamer models |
 | `config/opencode/AGENTS.md` | `~/.config/opencode/AGENTS.md` | global agent instructions |
 | `config/agents/README.md` | `~/Documents/Agents/README.md` | agent workspace README |
@@ -80,6 +80,7 @@ git -C ~/.local/share/agent-tools/skill-packs/omp checkout FETCH_HEAD
 - Cloudflare MCP auth copied to `~/.mcp-auth`
 - Stitch MCP key at `~/.config/opencode/stitch-api-key`, mode `600`, no trailing newline (create it at stitch.withgoogle.com → Stitch settings → API Keys). Without it `stitch` still reports connected — `/mcp` initialize needs no auth — but every tool call fails with "missing required authentication credential"
 - 9router key at `~/.config/opencode/9router-api-key`, no trailing newline; `opencode.json` reads it through `{file:...}`
+- Mistral key at `~/.config/opencode/mistral-api-key`, no trailing newline — the same key vibe-proxy holds on adguard (`~/.config/vibe-proxy/key`). `opencode.json` reads it through `{file:...}` for the `vibe` provider, which talks to vibe-proxy over the tailnet at `http://100.123.112.11:8788/openai/v1`. Without it the `vibe` provider 401s on every call.
 
 ## Environment overrides
 

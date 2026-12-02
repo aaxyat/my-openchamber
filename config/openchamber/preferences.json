@@ -61,8 +61,12 @@
       "value": []
     },
     "recentModels": {
-      "updatedAt": 1794976225226,
+      "updatedAt": 1796217860837,
       "value": [
+        {
+          "providerID": "vibe",
+          "modelID": "deepseek-v4-1-flash-1017"
+        },
         {
           "providerID": "mistral",
           "modelID": "deepseek-v4-1-flash-1017"
@@ -98,8 +102,8 @@
       "value": []
     },
     "lastSelectedModel": {
-      "updatedAt": 1794590769472,
-      "value": "mistral/deepseek-v4-1-flash-1017"
+      "updatedAt": 1796217860837,
+      "value": "vibe/deepseek-v4-1-flash-1017"
     },
     "recentEfforts": {
       "updatedAt": 1794796039059,
@@ -115,10 +119,11 @@
       }
     },
     "lastUsedEfforts": {
-      "updatedAt": 1794796039059,
+      "updatedAt": 1796217860837,
       "value": {
         "mistral/deepseek-v4-1-flash-1017": "max",
-        "9router/ag/gemini-3.8-flash": "high"
+        "9router/ag/gemini-3.8-flash": "high",
+        "vibe/deepseek-v4-1-flash-1017": "max"
       }
     },
     "sttCorrectTranscript": {
@@ -134,11 +139,11 @@
       "value": true
     },
     "defaultModel": {
-      "updatedAt": 1794592452677,
-      "value": "mistral/deepseek-v4-1-flash-1017"
+      "updatedAt": 1796217860837,
+      "value": "vibe/deepseek-v4-1-flash-1017"
     },
     "defaultVariant": {
-      "updatedAt": 1794592458900,
+      "updatedAt": 1796217860837,
       "value": "max"
     },
     "defaultAgent": {

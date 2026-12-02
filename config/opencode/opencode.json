@@ -193,9 +193,43 @@
           }
         }
       }
+    },
+    "vibe": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Mistral Vibe (proxy)",
+      "options": {
+        "baseURL": "http://100.123.112.11:8788/openai/v1",
+        "apiKey": "{file:~/.config/opencode/mistral-api-key}"
+      },
+      "models": {
+        "deepseek-v4-1-flash-1017": {
+          "name": "DeepSeek V4.1 Flash (Vibe)",
+          "limit": {
+            "context": 1000000,
+            "output": 384000
+          },
+          "tool_call": true,
+          "reasoning": true,
+          "attachment": false,
+          "variants": {
+            "none": {
+              "reasoningEffort": "none"
+            },
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "max": {
+              "reasoningEffort": "max"
+            }
+          }
+        }
+      }
     }
   },
-  "model": "9router/ag/gemini-3.8-flash",
+  "model": "vibe/deepseek-v4-1-flash-1017",
   "disabled_providers": [
     "cloudflare-ai-gateway",
     "cloudflare-workers-ai"
