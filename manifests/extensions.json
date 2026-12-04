@@ -2,7 +2,7 @@
   "extensions": {
     "tps-meter": {
       "repo": "https://github.com/aaxyat/TokenMeter",
-      "commit": "ad1f4736f9c891f7b670717a5899b1b4bc10e8a9",
+      "commit": "59639a1963b12946d8cb691ef5c875fd7a8c7159",
       "storageId": "be1698d3-fc01-4425-a04e-5499845bde5f",
       "grants": [
         "service"
