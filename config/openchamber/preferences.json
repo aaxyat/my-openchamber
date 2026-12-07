@@ -61,23 +61,11 @@
       "value": []
     },
     "recentModels": {
-      "updatedAt": 1796217860837,
+      "updatedAt": 1794976225226,
       "value": [
         {
-          "providerID": "vibe",
-          "modelID": "deepseek-v4-1-flash-1017"
-        },
-        {
-          "providerID": "mistral",
-          "modelID": "deepseek-v4-1-flash-1017"
-        },
-        {
-          "providerID": "9router",
-          "modelID": "ag/gemini-3.8-flash"
-        },
-        {
-          "providerID": "9router",
-          "modelID": "oc/big-pickle"
+          "providerID": "opencode-go",
+          "modelID": "deepseek-v4.1-flash"
         }
       ]
     },
@@ -102,28 +90,21 @@
       "value": []
     },
     "lastSelectedModel": {
-      "updatedAt": 1796217860837,
-      "value": "vibe/deepseek-v4-1-flash-1017"
+      "updatedAt": 1794590769472,
+      "value": "opencode-go/deepseek-v4.1-flash"
     },
     "recentEfforts": {
       "updatedAt": 1794796039059,
       "value": {
-        "mistral/deepseek-v4-1-flash-1017": [
-          "none",
-          "default",
-          "max"
-        ],
-        "9router/ag/gemini-3.8-flash": [
+        "opencode-go/deepseek-v4.1-flash": [
           "high"
         ]
       }
     },
     "lastUsedEfforts": {
-      "updatedAt": 1796217860837,
+      "updatedAt": 1794796039059,
       "value": {
-        "mistral/deepseek-v4-1-flash-1017": "max",
-        "9router/ag/gemini-3.8-flash": "high",
-        "vibe/deepseek-v4-1-flash-1017": "max"
+        "opencode-go/deepseek-v4.1-flash": "high"
       }
     },
     "sttCorrectTranscript": {
@@ -132,19 +113,19 @@
     },
     "walkthroughModelOverride": {
       "updatedAt": 1794967331248,
-      "value": "9router/ag/gemini-3.8-flash"
+      "value": "opencode-go/deepseek-v4.1-flash"
     },
     "nativeNotificationsEnabled": {
       "updatedAt": 1794967152293,
       "value": true
     },
     "defaultModel": {
-      "updatedAt": 1796217860837,
-      "value": "vibe/deepseek-v4-1-flash-1017"
+      "updatedAt": 1794592452677,
+      "value": "opencode-go/deepseek-v4.1-flash"
     },
     "defaultVariant": {
-      "updatedAt": 1796217860837,
-      "value": "max"
+      "updatedAt": 1794592458900,
+      "value": "high"
     },
     "defaultAgent": {
       "updatedAt": 1794592457004,

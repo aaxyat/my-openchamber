@@ -12,7 +12,7 @@
   "agentNotifyToolEnabled": true,
   "agentMemoryToolEnabled": true,
   "agentMemoryDreamingEnabled": true,
-  "agentMemoryDreamingModel": "9router/ag/gemini-3.8-flash",
+  "agentMemoryDreamingModel": "opencode-go/deepseek-v4.1-flash",
   "agentMemoryDreamingVariant": "",
   "agentUsageToolEnabled": true,
   "privateRelay": {
@@ -53,20 +53,8 @@
   "favoriteModels": [],
   "recentModels": [
     {
-      "providerID": "vibe",
-      "modelID": "deepseek-v4-1-flash-1017"
-    },
-    {
-      "providerID": "mistral",
-      "modelID": "deepseek-v4-1-flash-1017"
-    },
-    {
-      "providerID": "9router",
-      "modelID": "ag/gemini-3.8-flash"
-    },
-    {
-      "providerID": "9router",
-      "modelID": "oc/big-pickle"
+      "providerID": "opencode-go",
+      "modelID": "deepseek-v4.1-flash"
     }
   ],
   "hiddenModels": [],
@@ -74,27 +62,20 @@
   "customProviderIcons": {},
   "recentAgents": [],
   "favoriteAgents": [],
-  "lastSelectedModel": "mistral/deepseek-v4-1-flash-1017",
+  "lastSelectedModel": "opencode-go/deepseek-v4.1-flash",
   "recentEfforts": {
-    "mistral/deepseek-v4-1-flash-1017": [
-      "none",
-      "default",
-      "max"
-    ],
-    "9router/ag/gemini-3.8-flash": [
+    "opencode-go/deepseek-v4.1-flash": [
       "high"
     ]
   },
   "lastUsedEfforts": {
-    "mistral/deepseek-v4-1-flash-1017": "max",
-    "9router/ag/gemini-3.8-flash": "high",
-    "vibe/deepseek-v4-1-flash-1017": "max"
+    "opencode-go/deepseek-v4.1-flash": "high"
   },
   "sttCorrectTranscript": true,
-  "walkthroughModelOverride": "9router/ag/gemini-3.8-flash",
+  "walkthroughModelOverride": "opencode-go/deepseek-v4.1-flash",
   "nativeNotificationsEnabled": true,
-  "defaultModel": "vibe/deepseek-v4-1-flash-1017",
-  "defaultVariant": "max",
+  "defaultModel": "opencode-go/deepseek-v4.1-flash",
+  "defaultVariant": "high",
   "defaultAgent": "build",
   "sessionTabsEnabled": true,
   "followUpBehavior": "steer",

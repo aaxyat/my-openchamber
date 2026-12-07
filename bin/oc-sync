@@ -117,10 +117,6 @@ REQUIRED_LOCAL_FILES = [
         "Stitch MCP: the server connects without it, but every tool call fails — create one at stitch.withgoogle.com → Settings → API Keys",
     ),
     (
-        OPENCODE_DIR / "9router-api-key",
-        "9router provider: every model call fails — copy the key from the 9router dashboard",
-    ),
-    (
         OPENCODE_DIR / "mistral-api-key",
         "vibe provider: every model call fails — copy the Mistral key from adguard ~/.config/vibe-proxy/key",
     ),
