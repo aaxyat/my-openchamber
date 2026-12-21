@@ -16,7 +16,7 @@
   "agentMemoryDreamingVariant": "",
   "agentUsageToolEnabled": true,
   "privateRelay": {
-    "enabled": false,
+    "enabled": true,
     "relayUrl": "wss://relay.openchamber.dev/ws"
   },
   "agentWorkflowToolEnabled": true,
@@ -48,6 +48,14 @@
     "subtask": {
       "title": "",
       "message": ""
+    },
+    "workDone": {
+      "title": "",
+      "message": ""
+    },
+    "waitingOnYou": {
+      "title": "",
+      "message": ""
     }
   },
   "favoriteModels": [],
@@ -55,21 +63,73 @@
     {
       "providerID": "opencode-go",
       "modelID": "deepseek-v4.1-flash"
+    },
+    {
+      "providerID": "vibe",
+      "modelID": "mistral-5-flash"
+    },
+    {
+      "providerID": "vibe",
+      "modelID": "mistral-5-0-flash"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "muse-ember-1.1-free"
+    },
+    {
+      "providerID": "vibe",
+      "modelID": "deepseek-v4-1-flash-1017"
     }
   ],
   "hiddenModels": [],
   "collapsedModelProviders": [],
   "customProviderIcons": {},
-  "recentAgents": [],
+  "recentAgents": [
+    "build",
+    "plan"
+  ],
   "favoriteAgents": [],
-  "lastSelectedModel": "opencode-go/deepseek-v4.1-flash",
+  "lastSelectedModel": "vibe/mistral-5-flash",
   "recentEfforts": {
-    "opencode-go/deepseek-v4.1-flash": [
+    "mistral/deepseek-v4-1-flash-1017": [
+      "none",
+      "default",
+      "max"
+    ],
+    "9router/ag/gemini-3.8-flash": [
       "high"
+    ],
+    "vibe/deepseek-v4-1-flash-1017": [
+      "default",
+      "high",
+      "max"
+    ],
+    "opencode-go/deepseek-v4.1-flash": [
+      "max",
+      "high"
+    ],
+    "opencode/muse-ember-1.1-free": [
+      "max"
+    ],
+    "opencode-go/muse-ember-1.1-free": [
+      "max",
+      "xhigh",
+      "high",
+      "medium",
+      "low"
+    ],
+    "vibe/mistral-5-flash": [
+      "max"
     ]
   },
   "lastUsedEfforts": {
-    "opencode-go/deepseek-v4.1-flash": "high"
+    "mistral/deepseek-v4-1-flash-1017": "max",
+    "9router/ag/gemini-3.8-flash": "high",
+    "vibe/deepseek-v4-1-flash-1017": "max",
+    "opencode/muse-ember-1.1-free": "max",
+    "opencode-go/muse-ember-1.1-free": "max",
+    "opencode-go/deepseek-v4.1-flash": "max",
+    "vibe/mistral-5-flash": "max"
   },
   "sttCorrectTranscript": true,
   "walkthroughModelOverride": "opencode-go/deepseek-v4.1-flash",
@@ -87,5 +147,12 @@
   "sessionWorkEnabled": false,
   "showReasoningTraces": true,
   "expandReasoningWhileStreaming": true,
-  "showTurnChangedFiles": true
+  "showTurnChangedFiles": true,
+  "sessionGoalChecker": "classifier",
+  "sessionReviewOfferEnabled": true,
+  "notifyOnWorkDone": false,
+  "notifyOnWaitingOnYou": false,
+  "keepStepNotes": true,
+  "expandAllSteps": true,
+  "showDeletionDialog": false
 }

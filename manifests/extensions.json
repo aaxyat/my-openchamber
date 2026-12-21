@@ -48,6 +48,22 @@
           "~/.config/opencode/image-guard.json"
         ]
       }
+    },
+    "openchamber-enhance": {
+      "repo": "https://github.com/aaxyat/openchamber-enhance",
+      "commit": "3a575be6532e989da1b3829a591eee0b45a467bd",
+      "storageId": "b50ce46b-d374-4dbd-b743-a5934ead1f77",
+      "grants": [
+        "model",
+        "filesystem",
+        "opencodePlugin"
+      ],
+      "scopes": {
+        "filesystem": [
+          "~/.config/opencode/openchamber-enhance-request.json",
+          "~/.config/opencode/openchamber-enhance-response.json"
+        ]
+      }
     }
   }
 }

@@ -15,6 +15,24 @@
         }
       }
     },
+    "themeId": {
+      "updatedAt": 0,
+      "surfaces": {
+        "desktop": {
+          "value": "openchamber-dark",
+          "updatedAt": 1794967256055
+        }
+      }
+    },
+    "useSystemTheme": {
+      "updatedAt": 0,
+      "surfaces": {
+        "desktop": {
+          "value": true,
+          "updatedAt": 1794967248824
+        }
+      }
+    },
     "notifyOnSubtasks": {
       "updatedAt": 1794967298116,
       "value": false
@@ -36,7 +54,7 @@
       "value": true
     },
     "notificationTemplates": {
-      "updatedAt": 1794590677911,
+      "updatedAt": 1796811799816,
       "value": {
         "completion": {
           "title": "",
@@ -53,6 +71,14 @@
         "subtask": {
           "title": "",
           "message": ""
+        },
+        "workDone": {
+          "title": "",
+          "message": ""
+        },
+        "waitingOnYou": {
+          "title": "",
+          "message": ""
         }
       }
     },
@@ -61,11 +87,27 @@
       "value": []
     },
     "recentModels": {
-      "updatedAt": 1794976225226,
+      "updatedAt": 1797777470457,
       "value": [
         {
           "providerID": "opencode-go",
           "modelID": "deepseek-v4.1-flash"
+        },
+        {
+          "providerID": "vibe",
+          "modelID": "mistral-5-flash"
+        },
+        {
+          "providerID": "vibe",
+          "modelID": "mistral-5-0-flash"
+        },
+        {
+          "providerID": "opencode",
+          "modelID": "muse-ember-1.1-free"
+        },
+        {
+          "providerID": "vibe",
+          "modelID": "deepseek-v4-1-flash-1017"
         }
       ]
     },
@@ -82,29 +124,65 @@
       "value": {}
     },
     "recentAgents": {
-      "updatedAt": 1794590769472,
-      "value": []
+      "updatedAt": 1796618756128,
+      "value": [
+        "build",
+        "plan"
+      ]
     },
     "favoriteAgents": {
       "updatedAt": 1794590769472,
       "value": []
     },
     "lastSelectedModel": {
-      "updatedAt": 1794590769472,
-      "value": "opencode-go/deepseek-v4.1-flash"
+      "updatedAt": 1797561722063,
+      "value": "vibe/mistral-5-flash"
     },
     "recentEfforts": {
-      "updatedAt": 1794796039059,
+      "updatedAt": 1797561723919,
       "value": {
-        "opencode-go/deepseek-v4.1-flash": [
+        "mistral/deepseek-v4-1-flash-1017": [
+          "none",
+          "default",
+          "max"
+        ],
+        "9router/ag/gemini-3.8-flash": [
           "high"
+        ],
+        "vibe/deepseek-v4-1-flash-1017": [
+          "default",
+          "high",
+          "max"
+        ],
+        "opencode-go/deepseek-v4.1-flash": [
+          "max",
+          "high"
+        ],
+        "opencode/muse-ember-1.1-free": [
+          "max"
+        ],
+        "opencode-go/muse-ember-1.1-free": [
+          "max",
+          "xhigh",
+          "high",
+          "medium",
+          "low"
+        ],
+        "vibe/mistral-5-flash": [
+          "max"
         ]
       }
     },
     "lastUsedEfforts": {
-      "updatedAt": 1794796039059,
+      "updatedAt": 1797561723919,
       "value": {
-        "opencode-go/deepseek-v4.1-flash": "high"
+        "mistral/deepseek-v4-1-flash-1017": "max",
+        "9router/ag/gemini-3.8-flash": "high",
+        "vibe/deepseek-v4-1-flash-1017": "max",
+        "opencode/muse-ember-1.1-free": "max",
+        "opencode-go/muse-ember-1.1-free": "max",
+        "opencode-go/deepseek-v4.1-flash": "max",
+        "vibe/mistral-5-flash": "max"
       }
     },
     "sttCorrectTranscript": {
@@ -124,7 +202,7 @@
       "value": "opencode-go/deepseek-v4.1-flash"
     },
     "defaultVariant": {
-      "updatedAt": 1794592458900,
+      "updatedAt": 1796178967330,
       "value": "high"
     },
     "defaultAgent": {
@@ -175,23 +253,33 @@
       "updatedAt": 1794976636041,
       "value": true
     },
-    "themeId": {
-      "updatedAt": 0,
-      "surfaces": {
-        "desktop": {
-          "value": "openchamber-dark",
-          "updatedAt": 1794967256055
-        }
-      }
+    "sessionGoalChecker": {
+      "updatedAt": 1796287950878,
+      "value": "classifier"
     },
-    "useSystemTheme": {
-      "updatedAt": 0,
-      "surfaces": {
-        "desktop": {
-          "value": true,
-          "updatedAt": 1794967248824
-        }
-      }
+    "sessionReviewOfferEnabled": {
+      "updatedAt": 1796287956840,
+      "value": true
+    },
+    "notifyOnWorkDone": {
+      "updatedAt": 1796811799816,
+      "value": false
+    },
+    "notifyOnWaitingOnYou": {
+      "updatedAt": 1796811799816,
+      "value": false
+    },
+    "keepStepNotes": {
+      "updatedAt": 1796811848102,
+      "value": true
+    },
+    "expandAllSteps": {
+      "updatedAt": 1796811848670,
+      "value": true
+    },
+    "showDeletionDialog": {
+      "updatedAt": 1797733122573,
+      "value": false
     }
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -107,7 +108,7 @@ MEMORY_SRC = OPENCHAMBER_DIR / "memory.json"
 MEMORY_DST = "config/openchamber/memory.json"
 SKILLS_MANIFEST = "manifests/skills.json"
 EXTENSIONS_MANIFEST = "manifests/extensions.json"
-WORKSPACE_DIRS = ("bin", "data", "logs", "state", "tmp")
+WORKSPACE_DIRS = ("bin", "data", "logs", "state", "tmp", "tools")
 
 # Files that must exist on the machine for a synced config to actually work.
 # Each entry: (path, what breaks without it).
@@ -208,16 +209,101 @@ def templatize(text: str) -> str:
     )
 
 
-# Keys whose value is a credential. A literal value here would be committed.
-SECRET_KEYS = {"apikey", "api_key", "token", "password", "secret", "clientsecret", "client_token"}
+# Keys whose value could be a credential. Capture refuses literal values here.
+SECRET_WORDS = {"token", "password", "secret", "authorization", "credential", "credentials", "privatekey"}
+
+
+def is_secret_key(key: str) -> bool:
+    spaced = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", key)
+    parts = [p for p in re.split(r"[^a-z0-9]+", spaced.lower()) if p]
+    if not parts:
+        return False
+    if "apikey" in parts:
+        return True
+    if "api" in parts and "key" in parts:
+        return True
+    return any(p in SECRET_WORDS for p in parts)
+
+
+def strip_jsonc(text: str) -> str:
+    """Strip JSONC comments and trailing commas outside strings."""
+    without_comments: list[str] = []
+    i = 0
+    n = len(text)
+    in_string = False
+    escaped = False
+    while i < n:
+        c = text[i]
+        if in_string:
+            without_comments.append(c)
+            if escaped:
+                escaped = False
+            elif c == "\\":
+                escaped = True
+            elif c == '"':
+                in_string = False
+            i += 1
+            continue
+        if c == '"':
+            in_string = True
+            without_comments.append(c)
+            i += 1
+            continue
+        if c == "/" and i + 1 < n and text[i + 1] == "/":
+            i += 2
+            while i < n and text[i] not in "\r\n":
+                i += 1
+            continue
+        if c == "/" and i + 1 < n and text[i + 1] == "*":
+            i += 2
+            while i + 1 < n and not (text[i] == "*" and text[i + 1] == "/"):
+                i += 1
+            i += 2
+            continue
+        without_comments.append(c)
+        i += 1
+
+    commented = "".join(without_comments)
+    cleaned: list[str] = []
+    in_string = False
+    escaped = False
+    i = 0
+    n = len(commented)
+    while i < n:
+        c = commented[i]
+        if in_string:
+            cleaned.append(c)
+            if escaped:
+                escaped = False
+            elif c == "\\":
+                escaped = True
+            elif c == '"':
+                in_string = False
+            i += 1
+            continue
+        if c == '"':
+            in_string = True
+            cleaned.append(c)
+            i += 1
+            continue
+        if c == ",":
+            j = i + 1
+            while j < n and commented[j].isspace():
+                j += 1
+            if j < n and commented[j] in "}]":
+                i += 1
+                continue
+        cleaned.append(c)
+        i += 1
+    return "".join(cleaned)
 
 
 def check_no_secrets(value, trail: str = "") -> None:
     """Fail capture rather than write a credential into the repository."""
     if isinstance(value, dict):
         for k, v in value.items():
-            here = f"{trail}.{k}" if trail else k
-            if k.lower() in SECRET_KEYS and isinstance(v, str) and v and not v.startswith(("{env:", "{file:")):
+            here = f"{trail}.{k}" if trail else str(k)
+            if is_secret_key(str(k)) and isinstance(v, str) and v and not v.startswith(("{env:", "{file:")):
                 die(
                     f"{here} holds a literal secret; move it to a file and reference it as "
                     f'{{file:~/.config/opencode/<name>}} before capturing'
@@ -322,6 +408,8 @@ def capture_extensions() -> dict:
     grants = registry.get("capabilityGrants", {})
     scopes = registry.get("capabilityScopes", {})
 
+    manifest_path = REPO / EXTENSIONS_MANIFEST
+    previous = read_json(manifest_path).get("extensions", {}) if manifest_path.exists() else {}
     extensions: dict[str, dict] = {}
     for path in registry.get("paths", []):
         ext_dir = Path(path)
@@ -329,9 +417,15 @@ def capture_extensions() -> dict:
         origin = origins.get(path, {}).get("url")
         if not origin:
             warn(f"extension {name} has no git origin — skipped")
+            if name in previous:
+                warn(f"keeping existing pin for extension {name}")
+                extensions[name] = previous[name]
             continue
         if not (ext_dir / ".git").exists():
             warn(f"extension {name} is not a git checkout — skipped")
+            if name in previous:
+                warn(f"keeping existing pin for extension {name}")
+                extensions[name] = previous[name]
             continue
         extensions[name] = {
             "repo": origin,
@@ -341,28 +435,35 @@ def capture_extensions() -> dict:
             "scopes": scopes.get(name, {}),
         }
 
+    for name, spec in previous.items():
+        if name not in extensions:
+            warn(f"extension {name} is not installed here — keeping existing pin")
+            extensions[name] = spec
+
     return {"extensions": extensions}
 
 
 def cmd_capture(args: argparse.Namespace) -> int:
     info(f"capturing from {OPENCHAMBER_DIR}")
 
+    # Validate everything before writing so a secret aborts without leaving a
+    # half-captured repository.
     settings = capture_settings()
-    if args.dry_run:
-        info(f"  would write {SETTINGS_DST}")
-    else:
-        write_json(REPO / SETTINGS_DST, settings)
+    check_no_secrets(settings)
 
+    plain_files: list[tuple[Path, str]] = []
     for src, dst in PLAIN_FILES:
         if not src.exists():
             warn(f"{src} missing — skipped")
             continue
-        if args.dry_run:
-            info(f"  would write {dst}")
-        else:
-            (REPO / dst).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, REPO / dst)
+        text = src.read_text()
+        if dst.endswith(".json"):
+            check_no_secrets(json.loads(text))
+        elif dst.endswith(".jsonc"):
+            check_no_secrets(json.loads(strip_jsonc(text)))
+        plain_files.append((src, dst))
 
+    templated_files: list[tuple[str, str]] = []
     for src, dst in TEMPLATED_FILES:
         if not src.exists():
             warn(f"{src} missing — skipped")
@@ -373,12 +474,28 @@ def cmd_capture(args: argparse.Namespace) -> int:
         if dropped:
             info(f"  dropped platform-specific keys: {', '.join(dropped)}")
         data = {k: v for k, v in data.items() if k not in OPENCODE_DROP}
-        text = json.dumps(templatize_json(data), indent=2) + "\n"
+        templated_files.append((dst, json.dumps(templatize_json(data), indent=2) + "\n"))
+
+    if args.dry_run:
+        info(f"  would write {SETTINGS_DST}")
+    else:
+        write_json(REPO / SETTINGS_DST, settings)
+
+    for src, dst in plain_files:
         if args.dry_run:
             info(f"  would write {dst}")
         else:
-            (REPO / dst).parent.mkdir(parents=True, exist_ok=True)
-            (REPO / dst).write_text(text)
+            dest = REPO / dst
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dest)
+
+    for dst, text in templated_files:
+        if args.dry_run:
+            info(f"  would write {dst}")
+        else:
+            dest = REPO / dst
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(text)
 
     if args.memory:
         if MEMORY_SRC.exists():
@@ -432,32 +549,73 @@ def same_json(a: str, b: str) -> bool:
         return False
 
 
-# opencode.json keys a machine keeps for itself when apply runs.
-LOCAL_OPENCODE_KEYS = ("provider", "shell", "model")
-
-
-def merge_opencode(new: str, dst: Path) -> str:
-    """Keep a machine's own provider/shell/model where the repo has none."""
-    local_cfg = {}
+def load_local_opencode(dst: Path) -> dict:
+    """Read the machine's OpenCode config, supporting JSONC comments/trailing commas."""
     for candidate in (OPENCODE_DIR / "opencode.jsonc", dst):
         if candidate.exists():
             try:
-                raw = candidate.read_text()
-                lines = [l for l in raw.splitlines() if not l.strip().startswith("//")]
-                local_cfg = json.loads("\n".join(lines))
-                break
-            except Exception:
-                pass
+                return json.loads(strip_jsonc(candidate.read_text()))
+            except json.JSONDecodeError as exc:
+                die(f"{rel(candidate)} is not valid JSON/JSONC: {exc}")
+    return {}
+
+
+def merge_opencode(new: str, dst: Path) -> str:
+    """Merge repo config into a machine's config without dropping local additions.
+
+    Shared top-level keys come from the repo. Machine-only top-level keys and
+    local-only providers/MCP servers survive. Repo entries replace the same
+    named provider/server so fixes propagate, except a local `disabled` flag
+    on an MCP server when the repo entry does not set one. `shell` stays local.
+    """
+    local_cfg = load_local_opencode(dst)
     if not local_cfg:
         return new
     try:
         new_data = json.loads(new)
-        for k in LOCAL_OPENCODE_KEYS:
-            if k in local_cfg and k not in new_data:
-                new_data[k] = local_cfg[k]
-        return json.dumps(new_data, indent=2) + "\n"
-    except Exception:
+    except json.JSONDecodeError:
         return new
+
+    merged = dict(local_cfg)
+    merged.update(new_data)
+    if "shell" in local_cfg:
+        merged["shell"] = local_cfg["shell"]
+
+    local_providers = local_cfg.get("provider")
+    repo_providers = new_data.get("provider")
+    if isinstance(local_providers, dict) or isinstance(repo_providers, dict):
+        providers: dict = {}
+        if isinstance(local_providers, dict):
+            providers.update(local_providers)
+        if isinstance(repo_providers, dict):
+            providers.update(repo_providers)
+        merged["provider"] = providers
+
+    local_mcp = local_cfg.get("mcp")
+    repo_mcp = new_data.get("mcp")
+    if isinstance(local_mcp, dict) or isinstance(repo_mcp, dict):
+        mcp: dict = {}
+        if isinstance(local_mcp, dict):
+            mcp.update(local_mcp)
+        if isinstance(repo_mcp, dict):
+            mcp.update(repo_mcp)
+        local_servers = local_mcp.get("servers") if isinstance(local_mcp, dict) else None
+        repo_servers = repo_mcp.get("servers") if isinstance(repo_mcp, dict) else None
+        if isinstance(local_servers, dict) or isinstance(repo_servers, dict):
+            servers: dict = {}
+            if isinstance(local_servers, dict):
+                servers.update(local_servers)
+            if isinstance(repo_servers, dict):
+                for name, entry in repo_servers.items():
+                    if isinstance(entry, dict) and isinstance(local_servers, dict):
+                        old = local_servers.get(name)
+                        if isinstance(old, dict) and "disabled" in old and "disabled" not in entry:
+                            entry = {**entry, "disabled": old["disabled"]}
+                    servers[name] = entry
+            mcp["servers"] = servers
+        merged["mcp"] = mcp
+
+    return json.dumps(merged, indent=2) + "\n"
 
 
 def apply_file(src: Path, dst: Path, dry_run: bool) -> str:
@@ -554,6 +712,24 @@ def apply_skills(dry_run: bool, force: bool) -> list[str]:
     return lines
 
 
+def load_extension_registry() -> dict:
+    path = OPENCHAMBER_DIR / "extensions.json"
+    return read_json(path) if path.exists() else {}
+
+
+def find_extension_path(registry: dict, name: str, ext_root: Path) -> Path | None:
+    paths = registry.get("paths") if isinstance(registry.get("paths"), list) else []
+    installed = registry.get("installedIds") if isinstance(registry.get("installedIds"), dict) else {}
+    for raw in paths:
+        candidate = Path(raw)
+        if installed.get(raw) == name or candidate.name == name:
+            return candidate
+    for raw, ext_id in installed.items():
+        if ext_id == name:
+            return Path(raw)
+    return None
+
+
 def apply_extensions(dry_run: bool, force: bool) -> list[str]:
     manifest_path = REPO / EXTENSIONS_MANIFEST
     if not manifest_path.exists():
@@ -563,17 +739,30 @@ def apply_extensions(dry_run: bool, force: bool) -> list[str]:
     lines: list[str] = []
 
     ext_root = OPENCHAMBER_DIR / "extensions"
-    registry = {
-        "paths": [],
-        "sources": {},
-        "gitOrigins": {},
-        "capabilityGrants": {},
-        "capabilityScopes": {},
-        "storageIds": {},
-    }
+    registry_path = OPENCHAMBER_DIR / "extensions.json"
+    existing = load_extension_registry()
+    if existing:
+        registry = existing
+        if not isinstance(registry.get("paths"), list):
+            registry["paths"] = []
+    else:
+        registry = {
+            "paths": [],
+            "sources": {},
+            "gitOrigins": {},
+            "capabilityGrants": {},
+            "capabilityScopes": {},
+            "storageIds": {},
+        }
+    for key in ("sources", "gitOrigins", "capabilityGrants", "capabilityScopes", "storageIds"):
+        if not isinstance(registry.get(key), dict):
+            registry[key] = {}
+    paths: list = registry["paths"]
+    installed = registry.get("installedIds") if isinstance(registry.get("installedIds"), dict) else None
 
     for name, spec in extensions.items():
-        ext_dir = ext_root / name
+        known_path = find_extension_path(registry, name, ext_root)
+        ext_dir = known_path or (ext_root / name)
         commit = spec["commit"]
         if (ext_dir / ".git").exists():
             head = run(["git", "rev-parse", "HEAD"], cwd=ext_dir)
@@ -598,9 +787,12 @@ def apply_extensions(dry_run: bool, force: bool) -> list[str]:
             lines.append(f"clone  ext {name} @ {commit[:8]}")
 
         path = str(ext_dir)
-        registry["paths"].append(path)
-        registry["sources"][path] = "git"
-        registry["gitOrigins"][path] = {"url": spec["repo"]}
+        if path not in paths:
+            paths.append(path)
+            registry["sources"][path] = "git"
+            registry["gitOrigins"][path] = {"url": spec["repo"]}
+        if installed is not None and path not in installed:
+            installed[path] = name
         if spec.get("grants"):
             registry["capabilityGrants"][name] = spec["grants"]
         if spec.get("scopes"):
@@ -608,9 +800,8 @@ def apply_extensions(dry_run: bool, force: bool) -> list[str]:
         if spec.get("storageId"):
             registry["storageIds"][name] = spec["storageId"]
 
-    registry_path = OPENCHAMBER_DIR / "extensions.json"
     rendered = json.dumps(registry, indent=2) + "\n"
-    if registry_path.exists() and registry_path.read_text() == rendered:
+    if registry_path.exists() and (registry_path.read_text() == rendered or same_json(registry_path.read_text(), rendered)):
         lines.append(f"same   {rel(registry_path)}")
     elif dry_run:
         lines.append(f"write  {rel(registry_path)}")
@@ -665,20 +856,29 @@ def apply_settings(dry_run: bool) -> str:
     return f"write  {rel(SETTINGS_SRC)}" + (f" (backup {saved.name})" if saved else "")
 
 
+def ensure_mode(path: Path, mode: int) -> None:
+    if (path.stat().st_mode & 0o777) == mode:
+        return
+    try:
+        path.chmod(mode)
+    except PermissionError:
+        warn(f"{rel(path)} is locked; could not set mode {mode:o}")
+
+
 def provision_workspace(dry_run: bool) -> str:
     """Create the durable agent workspace with owner-only directories."""
     names = ", ".join(WORKSPACE_DIRS)
     if dry_run:
         return f"ensure {rel(AGENTS_WORKSPACE)} ({names})"
     AGENTS_WORKSPACE.mkdir(mode=0o700, parents=True, exist_ok=True)
-    AGENTS_WORKSPACE.chmod(0o700)
+    ensure_mode(AGENTS_WORKSPACE, 0o700)
     for name in WORKSPACE_DIRS:
         path = AGENTS_WORKSPACE / name
         path.mkdir(mode=0o700, exist_ok=True)
-        path.chmod(0o700)
+        ensure_mode(path, 0o700)
     readme = AGENTS_WORKSPACE / "README.md"
     if readme.exists():
-        readme.chmod(0o600)
+        ensure_mode(readme, 0o600)
     return f"ensure {rel(AGENTS_WORKSPACE)} ({names})"
 
 
@@ -777,10 +977,31 @@ def cmd_status(_args: argparse.Namespace) -> int:
             head = run(["git", "rev-parse", "HEAD"], cwd=pack_dir)
             rows.append((f"pack {name}", "pinned" if head == spec["commit"] else f"drift {head[:8]}"))
 
+    ext_manifest_path = REPO / EXTENSIONS_MANIFEST
+    if ext_manifest_path.exists():
+        ext_manifest = read_json(ext_manifest_path).get("extensions", {})
+        registry = load_extension_registry()
+        ext_root = OPENCHAMBER_DIR / "extensions"
+        for name, spec in ext_manifest.items():
+            ext_dir = find_extension_path(registry, name, ext_root)
+            if not ext_dir or not (ext_dir / ".git").exists():
+                rows.append((f"ext {name}", "not installed"))
+                continue
+            head = run(["git", "rev-parse", "HEAD"], cwd=ext_dir)
+            rows.append((f"ext {name}", "pinned" if head == spec["commit"] else f"drift {head[:8]}"))
+
     width = max(len(label) for label, _ in rows) if rows else 0
     for label, state in rows:
         info(f"  {label.ljust(width)}  {state}")
-    return 0
+
+    def row_ok(label: str, state: str) -> bool:
+        if state in ("in sync", "provisioned", "pinned"):
+            return True
+        if label == "skills":
+            return state.endswith(", 0 missing")
+        return False
+
+    return 0 if all(row_ok(label, state) for label, state in rows) else 1
 
 
 # --- cli -------------------------------------------------------------------

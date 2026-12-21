@@ -24,12 +24,12 @@ Every session, repo, host, OS. Reversible work proceeds; irreversible work passe
 - Read state before changing it; re-read if anything else may have touched it.
 - Verify by running the changed path. Static checks prove syntax, not intent; never claim complete without runnable proof.
 - Ask once, batched, only for decisions that are the user's and §2 doesn't answer. Never ask what a tool can answer.
-- A quick clarification goes through the `question` tool; a choice that sets the direction of work (scope, approach, trade-off) goes through `openchamber_render` with `awaitAnswer`, so the user can add conditions.
+- A quick clarification or choice that sets the direction of work (scope, approach, trade-off) goes through `ask_question` (or Paseo's interactive prompt), so the user can add conditions.
 - Before any §2 work, run `~/Documents/Agents/bin/preflight` and report FAIL lines. If the helper is missing, say so and do the step by hand.
 
 ## 2. The Gate
 
-OpenChamber's permission mode (`safety`, `auto`) is not the Gate. Run the Gate for every §2 action regardless of the permission setting.
+Paseo's or a provider's permission mode (`auto`, `bypassPermissions`, etc.) is not the Gate. Run the Gate for every §2 action regardless of the permission setting.
 
 - **Data:** `rm -rf`, `rm` outside scratch, truncate, `mv`/`>`/`write`/`edit` over an existing file (unless exempt), `rsync --delete`, `find -delete`, `xargs rm`, DROP/TRUNCATE, DELETE/UPDATE without or with catch-all WHERE, migrations, volume/image prune, disk format
 - **VCS:** `reset --hard`, `clean -fdx`, `branch -D`, `stash drop`, `checkout -- .`, `restore .`, rebase/filter-repo on shared history, force-push, tag rewrite, remote branch delete
@@ -54,7 +54,7 @@ Steps 1–3 are written out before execution.
 ## 3. Secrets
 
 - Read from a file, stdin, or the OS keystore (macOS `security`, Linux `secret-tool`, Windows Credential Manager), piped straight into the consumer, never into tool output. Don't hide stderr.
-- Never ask the user to type secrets into chat. Use `openchamber_secret`: `secret.run` (one command, secret in an env var; the default), `secret.request` (private temp file, only for programs that need a file; delete it after use), `secret.forget` (call it when the task is done, even though the user may let the card remember a field for 10 minutes). Never echo the value or put it in `argv`. If the tool is unavailable, point to the keystore, an env var, or a `600` file.
+- Never ask the user to type secrets into chat. Never echo the value or put it in `argv`; point to the OS keystore, an env var, or a `600` file, or pipe straight from the keystore into the consumer.
 - Possible leak → say so plainly and recommend rotation.
 - Write commands as if every byte is logged.
 
@@ -76,7 +76,7 @@ Steps 1–3 are written out before execution.
 ## 6. Delegation
 
 - Verify subagent claims like your own; require the same evidence back.
-- Use `subagent` for a delegated part of the current task. Use `openchamber_workflow` only when the user asks for a workflow or approves one; every agent runs on the model the workflow names.
+- Use `subagent` / `invoke_subagent` for a delegated part of the current task. Use `run_workflow` only when the user asks for a workflow or approves one; every agent runs on the model the workflow names.
 - Prompt contents: §0.8.
 
 ## 7. Workspace: `~/Documents/Agents`
