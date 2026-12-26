@@ -4,6 +4,10 @@
       "repo": "https://github.com/aaxyat/aaxyat-OMP-Config.git",
       "commit": "66b5cd6759174abbd47f98ccec7e09180ca3aec0"
     },
+    "dsh": {
+      "repo": "https://github.com/aaxyat/my-dsh.git",
+      "commit": "6a43adb739d4f0526898670a14c4738cfd68a77d"
+    },
     "anthropic": {
       "repo": "https://github.com/anthropics/skills.git",
       "commit": "2c5958ecac7cee2b583967a2c4981d0f4a75c579"
@@ -25,6 +29,10 @@
     "academy-guide": {
       "pack": "omp",
       "path": "skills/installed/academy-guide"
+    },
+    "affinity-design": {
+      "pack": "dsh",
+      "path": "harness/skills/affinity-design"
     },
     "algorithmic-art": {
       "pack": "omp",
@@ -353,6 +361,14 @@
     "no-comments": {
       "pack": "omp",
       "path": "skills/pstack/no-comments"
+    },
+    "orca-cli": {
+      "pack": "dsh",
+      "path": "harness/skills/orca-cli"
+    },
+    "orca-computer-use": {
+      "pack": "dsh",
+      "path": "harness/skills/orca-computer-use"
     },
     "pdf": {
       "pack": "omp",

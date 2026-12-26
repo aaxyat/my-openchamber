@@ -9,6 +9,14 @@
   },
   "mcp": {
     "servers": {
+      "deskdive": {
+        "command": [
+          "${HOME}/.local/bin/deskdive",
+          "mcp",
+          "--headless"
+        ],
+        "type": "local"
+      },
       "parallel-mcp": {
         "type": "remote",
         "url": "https://mcp.parallel.ai/mcp",
@@ -52,7 +60,16 @@
         "headers": {
           "X-Goog-Api-Key": "{file:~/.config/opencode/stitch-api-key}"
         },
-        "codemode": false
+        "codemode": false,
+        "disabled": true
+      },
+      "affinity-mcp-server": {
+        "type": "local",
+        "command": [
+          "/opt/homebrew/bin/bun",
+          "run",
+          "${HOME}/Documents/Agents/projects/affinity-mcp-server/index.ts"
+        ]
       }
     }
   },
@@ -60,11 +77,45 @@
     "provider": "parallel"
   },
   "model": "opencode-go/deepseek-v4.1-flash",
-  "disabled_providers": [
-    "cloudflare-ai-gateway",
-    "cloudflare-workers-ai"
-  ],
   "provider": {
+    "openrouter": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OpenRouter",
+      "options": {
+        "baseURL": "https://openrouter.ai/api/v1",
+        "apiKey": "{file:~/.config/opencode/openrouter-api-key}"
+      },
+      "models": {
+        "anthropic/claude-sonnet-4.6": {
+          "name": "Claude Sonnet 4.6 (OpenRouter)",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
+        "anthropic/claude-opus-4.6": {
+          "name": "Claude Opus 4.6 (OpenRouter)",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
+        "openai/gpt-5": {
+          "name": "GPT-5 (OpenRouter)",
+          "limit": {
+            "context": 400000,
+            "output": 128000
+          }
+        },
+        "openai/gpt-5-mini": {
+          "name": "GPT-5 Mini (OpenRouter)",
+          "limit": {
+            "context": 400000,
+            "output": 128000
+          }
+        }
+      }
+    },
     "vibe": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Mistral Vibe (proxy)",
@@ -99,5 +150,12 @@
         }
       }
     }
+  },
+  "disabled_providers": [
+    "cloudflare-ai-gateway",
+    "cloudflare-workers-ai"
+  ],
+  "experimental": {
+    "mcp_apps": true
   }
 }

@@ -13,10 +13,10 @@ Portable copy of my OpenChamber + OpenCode setup — UI settings, MCP servers, s
 | `config/cortexkit/magic-context.jsonc` | `~/.config/cortexkit/magic-context.jsonc` | Magic Context historian/dreamer models |
 | `config/opencode/AGENTS.md` | `~/.config/opencode/AGENTS.md` | global agent instructions |
 | `config/agents/README.md` | `~/Documents/Agents/README.md` | agent workspace README |
-| `manifests/skills.json` | `~/.agents/skills` | 179 skills pinned to 4 packs by commit (44 upstream, 135 OMP) |
+| `manifests/skills.json` | `~/.agents/skills` | 182 skills pinned to 5 packs by commit (44 upstream, 135 OMP, 3 dsh) |
 | `manifests/extensions.json` | `~/.config/openchamber/extensions.json` | extension repos pinned by commit, plus capability grants |
 
-Skills and extensions are **pinned, not vendored**: the repo stores repo URL + commit, and `apply` clones exactly that. Small repo, reproducible result. The skill packs are `anthropics/skills`, `cursor/plugins`, `mattpocock/skills`, and `aaxyat/aaxyat-OMP-Config`; the last one carries the skills installed through OMP.
+Skills and extensions are **pinned, not vendored**: the repo stores repo URL + commit, and `apply` clones exactly that. Small repo, reproducible result. The skill packs are `anthropics/skills`, `cursor/plugins`, `mattpocock/skills`, `aaxyat/aaxyat-OMP-Config`, and `aaxyat/my-dsh`; the fourth carries the skills installed through OMP, the last the three dsh harness skills. Extension pins cover both store-installed extensions and the local-folder `aaxyat/*` extensions, whose repo URL is read from their git `origin`.
 
 ## What never travels
 

@@ -66,6 +66,10 @@
     },
     {
       "providerID": "vibe",
+      "modelID": "deepseek-v4-1-flash-1017"
+    },
+    {
+      "providerID": "vibe",
       "modelID": "mistral-5-flash"
     },
     {
@@ -75,10 +79,6 @@
     {
       "providerID": "opencode",
       "modelID": "muse-ember-1.1-free"
-    },
-    {
-      "providerID": "vibe",
-      "modelID": "deepseek-v4-1-flash-1017"
     }
   ],
   "hiddenModels": [],
@@ -89,7 +89,7 @@
     "plan"
   ],
   "favoriteAgents": [],
-  "lastSelectedModel": "vibe/mistral-5-flash",
+  "lastSelectedModel": "opencode-go/deepseek-v4.1-flash",
   "recentEfforts": {
     "mistral/deepseek-v4-1-flash-1017": [
       "none",
@@ -135,7 +135,7 @@
   "walkthroughModelOverride": "opencode-go/deepseek-v4.1-flash",
   "nativeNotificationsEnabled": true,
   "defaultModel": "opencode-go/deepseek-v4.1-flash",
-  "defaultVariant": "high",
+  "defaultVariant": "max",
   "defaultAgent": "build",
   "sessionTabsEnabled": true,
   "followUpBehavior": "steer",
@@ -154,5 +154,6 @@
   "notifyOnWaitingOnYou": false,
   "keepStepNotes": true,
   "expandAllSteps": true,
-  "showDeletionDialog": false
+  "showDeletionDialog": false,
+  "notifyOnSubagentErrors": false
 }

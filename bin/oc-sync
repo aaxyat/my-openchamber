@@ -372,18 +372,29 @@ def capture_skills() -> dict:
     packs: dict[str, dict] = {}
     links: dict[str, dict] = {}
     unresolved: list[str] = []
+    pack_realpaths = {
+        d.name: Path(os.path.realpath(d))
+        for d in sorted(SKILL_PACKS_DIR.iterdir())
+        if d.is_dir()
+    } if SKILL_PACKS_DIR.is_dir() else {}
 
     for entry in sorted(SKILLS_LINK_DIR.iterdir()):
         if not is_link(entry):
             warn(f"{entry.name} is a real directory, not a managed link — skipped")
             continue
         target = Path(os.path.realpath(entry))
-        try:
-            inside = target.relative_to(SKILL_PACKS_DIR)
-        except ValueError:
+        pack = None
+        inside = None
+        for name, root in pack_realpaths.items():
+            try:
+                relative = target.relative_to(root)
+            except ValueError:
+                continue
+            pack, inside = name, relative
+            break
+        if pack is None or inside is None:
             unresolved.append(f"{entry.name} -> {target}")
             continue
-        pack = inside.parts[0]
         pack_dir = SKILL_PACKS_DIR / pack
         if pack not in packs:
             if not (pack_dir / ".git").exists():
@@ -393,7 +404,7 @@ def capture_skills() -> dict:
                 "repo": run(["git", "remote", "get-url", "origin"], cwd=pack_dir),
                 "commit": run(["git", "rev-parse", "HEAD"], cwd=pack_dir),
             }
-        links[entry.name] = {"pack": pack, "path": Path(*inside.parts[1:]).as_posix()}
+        links[entry.name] = {"pack": pack, "path": inside.as_posix()}
 
     for line in unresolved:
         warn(f"skill not pinned: {line}")
@@ -404,6 +415,7 @@ def capture_skills() -> dict:
 def capture_extensions() -> dict:
     registry = read_json(OPENCHAMBER_DIR / "extensions.json")
     origins = registry.get("gitOrigins", {})
+    installed = registry.get("installedIds", {})
     storage = registry.get("storageIds", {})
     grants = registry.get("capabilityGrants", {})
     scopes = registry.get("capabilityScopes", {})
@@ -413,8 +425,17 @@ def capture_extensions() -> dict:
     extensions: dict[str, dict] = {}
     for path in registry.get("paths", []):
         ext_dir = Path(path)
-        name = ext_dir.name
+        name = installed.get(path) or ext_dir.name
         origin = origins.get(path, {}).get("url")
+        if not origin and (ext_dir / ".git").exists():
+            proc = subprocess.run(
+                ["git", "remote", "get-url", "origin"],
+                cwd=ext_dir,
+                capture_output=True,
+                text=True,
+            )
+            if proc.returncode == 0:
+                origin = proc.stdout.strip()
         if not origin:
             warn(f"extension {name} has no git origin — skipped")
             if name in previous:

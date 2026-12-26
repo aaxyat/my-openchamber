@@ -49,8 +49,30 @@
         ]
       }
     },
+    "mistral-vibe-provider": {
+      "repo": "https://github.com/aaxyat/mistral-vibe-provider.git",
+      "commit": "16f661c99ff416aaca701d790d12b933b5dd3e60",
+      "storageId": "cdb2895f-8742-4ab5-be32-6c78366eb8ef",
+      "grants": [
+        "service",
+        "filesystem",
+        "opencodePlugin"
+      ],
+      "scopes": {
+        "filesystem": [
+          "~/.config/opencode/mistral-vibe-provider.json"
+        ],
+        "service": {
+          "exec": [],
+          "sockets": [],
+          "quota": {
+            "providers": []
+          }
+        }
+      }
+    },
     "openchamber-enhance": {
-      "repo": "https://github.com/aaxyat/openchamber-enhance",
+      "repo": "https://github.com/aaxyat/openchamber-enhance.git",
       "commit": "3a575be6532e989da1b3829a591eee0b45a467bd",
       "storageId": "b50ce46b-d374-4dbd-b743-a5934ead1f77",
       "grants": [
@@ -63,6 +85,30 @@
           "~/.config/opencode/openchamber-enhance-request.json",
           "~/.config/opencode/openchamber-enhance-response.json"
         ]
+      }
+    },
+    "portlane": {
+      "repo": "https://github.com/aaxyat/openchamber-portlane.git",
+      "commit": "7d7824cebedf914f2c0be8b2477796d288aec63c",
+      "storageId": "e66923ca-9425-48b7-9bdd-108c606fb80d",
+      "grants": [
+        "service",
+        "filesystem",
+        "opencodePlugin"
+      ],
+      "scopes": {
+        "filesystem": [
+          "~/.cache/portlane/**",
+          "~/.config/opencode/portlane.json",
+          "~/.config/opencode/portlane/**"
+        ],
+        "service": {
+          "exec": [],
+          "sockets": [],
+          "quota": {
+            "providers": []
+          }
+        }
       }
     }
   }

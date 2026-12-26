@@ -87,11 +87,15 @@
       "value": []
     },
     "recentModels": {
-      "updatedAt": 1797777470457,
+      "updatedAt": 1797816696970,
       "value": [
         {
           "providerID": "opencode-go",
           "modelID": "deepseek-v4.1-flash"
+        },
+        {
+          "providerID": "vibe",
+          "modelID": "deepseek-v4-1-flash-1017"
         },
         {
           "providerID": "vibe",
@@ -104,10 +108,6 @@
         {
           "providerID": "opencode",
           "modelID": "muse-ember-1.1-free"
-        },
-        {
-          "providerID": "vibe",
-          "modelID": "deepseek-v4-1-flash-1017"
         }
       ]
     },
@@ -135,8 +135,8 @@
       "value": []
     },
     "lastSelectedModel": {
-      "updatedAt": 1797561722063,
-      "value": "vibe/mistral-5-flash"
+      "updatedAt": 1797816696970,
+      "value": "opencode-go/deepseek-v4.1-flash"
     },
     "recentEfforts": {
       "updatedAt": 1797561723919,
@@ -202,8 +202,8 @@
       "value": "opencode-go/deepseek-v4.1-flash"
     },
     "defaultVariant": {
-      "updatedAt": 1796178967330,
-      "value": "high"
+      "updatedAt": 1797916218544,
+      "value": "max"
     },
     "defaultAgent": {
       "updatedAt": 1794592457004,
@@ -279,6 +279,10 @@
     },
     "showDeletionDialog": {
       "updatedAt": 1797733122573,
+      "value": false
+    },
+    "notifyOnSubagentErrors": {
+      "updatedAt": 1797843792518,
       "value": false
     }
   }
