@@ -110,6 +110,30 @@
           }
         }
       }
+    },
+    "routerplus": {
+      "repo": "https://github.com/aaxyat/openchamber-routerplus.git",
+      "commit": "599189e7f6f9cc3a13a10bf2637f1a16a8a36c91",
+      "storageId": "71760890-4eae-4373-a6ec-bd7b3a794be8",
+      "grants": [
+        "service",
+        "filesystem",
+        "opencodePlugin"
+      ],
+      "scopes": {
+        "filesystem": [
+          "~/.cache/routerplus/**",
+          "~/.config/opencode/routerplus-key",
+          "~/.config/opencode/routerplus.json"
+        ],
+        "service": {
+          "exec": [],
+          "sockets": [],
+          "quota": {
+            "providers": []
+          }
+        }
+      }
     }
   }
 }

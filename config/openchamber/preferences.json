@@ -87,8 +87,16 @@
       "value": []
     },
     "recentModels": {
-      "updatedAt": 1797816696970,
+      "updatedAt": 1798386462913,
       "value": [
+        {
+          "providerID": "routerplus",
+          "modelID": "deepseek/deepseek-v4.1-flash-1214"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "deepseek-v4.1-flash-fast"
+        },
         {
           "providerID": "opencode-go",
           "modelID": "deepseek-v4.1-flash"
@@ -100,19 +108,11 @@
         {
           "providerID": "vibe",
           "modelID": "mistral-5-flash"
-        },
-        {
-          "providerID": "vibe",
-          "modelID": "mistral-5-0-flash"
-        },
-        {
-          "providerID": "opencode",
-          "modelID": "muse-ember-1.1-free"
         }
       ]
     },
     "hiddenModels": {
-      "updatedAt": 1794590769472,
+      "updatedAt": 1798299572920,
       "value": []
     },
     "collapsedModelProviders": {
@@ -135,11 +135,11 @@
       "value": []
     },
     "lastSelectedModel": {
-      "updatedAt": 1797816696970,
-      "value": "opencode-go/deepseek-v4.1-flash"
+      "updatedAt": 1798386462913,
+      "value": "routerplus/deepseek/deepseek-v4.1-flash-1214"
     },
     "recentEfforts": {
-      "updatedAt": 1797561723919,
+      "updatedAt": 1798386518598,
       "value": {
         "mistral/deepseek-v4-1-flash-1017": [
           "none",
@@ -170,11 +170,18 @@
         ],
         "vibe/mistral-5-flash": [
           "max"
+        ],
+        "opencode-go/deepseek-v4.1-flash-fast": [
+          "max"
+        ],
+        "routerplus/deepseek/deepseek-v4.1-flash-1214": [
+          "max",
+          "none"
         ]
       }
     },
     "lastUsedEfforts": {
-      "updatedAt": 1797561723919,
+      "updatedAt": 1798386518598,
       "value": {
         "mistral/deepseek-v4-1-flash-1017": "max",
         "9router/ag/gemini-3.8-flash": "high",
@@ -182,7 +189,9 @@
         "opencode/muse-ember-1.1-free": "max",
         "opencode-go/muse-ember-1.1-free": "max",
         "opencode-go/deepseek-v4.1-flash": "max",
-        "vibe/mistral-5-flash": "max"
+        "vibe/mistral-5-flash": "max",
+        "opencode-go/deepseek-v4.1-flash-fast": "max",
+        "routerplus/deepseek/deepseek-v4.1-flash-1214": "max"
       }
     },
     "sttCorrectTranscript": {
