@@ -137,7 +137,7 @@
     },
     "omniroute": {
       "repo": "https://github.com/aaxyat/openchamber-omniroute.git",
-      "commit": "ece55d2a00369c22dd10302cf3cf3c3df3cd2954",
+      "commit": "576c00112e584b462ddd33056f6ea764376f2694",
       "storageId": "e77d98fe-e94d-46df-a61e-e83469bea07a",
       "grants": [
         "service",
